@@ -7,3 +7,831 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* ========================================
+   QUESTBOARD - LANDING PAGE
+======================================== */
+
+:root {
+    --background: #100f1d;
+    --surface: #19172a;
+    --surface-light: #211e35;
+    --gold: #d6b875;
+    --gold-light: #f0d9a0;
+    --text: #f4f0e8;
+    --muted: #aaa5b8;
+    --border: rgba(214, 184, 117, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(16, 15, 29, 0.95);
+}
+
+nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    color: var(--gold-light);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.brand span {
+    color: var(--muted);
+    font-size: 0.7rem;
+    display: block;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.button {
+    display: inline-block;
+    padding: 11px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--background);
+    background: var(--gold);
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.button:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--gold-light);
+}
+
+.button-outline:hover {
+    background: var(--surface-light);
+}
+
+.hero {
+    padding: 110px 0 100px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(104, 75, 140, 0.2), transparent 65%);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 850px;
+    margin: 22px auto;
+    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+}
+
+.hero h1 span {
+    color: var(--gold-light);
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 0 auto 32px;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    margin-bottom: 42px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 10px 0;
+    font-size: 2rem;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.card-symbol {
+    margin-bottom: 18px;
+    color: var(--gold);
+    font-size: 2rem;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 1.35rem;
+}
+
+.card p {
+    margin-bottom: 22px;
+    color: var(--muted);
+}
+
+.card a {
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.step {
+    padding: 26px;
+    border-top: 2px solid var(--gold);
+    background: var(--surface);
+}
+
+.step-number {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.step h3 {
+    margin: 12px 0 8px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.closing {
+    padding: 65px 24px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.closing h2 {
+    margin-bottom: 12px;
+    font-size: 2rem;
+}
+
+.closing p {
+    margin-bottom: 25px;
+    color: var(--muted);
+}
+
+footer {
+    margin-top: 80px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 700px) {
+    .nav-links {
+        gap: 14px;
+    }
+
+    .cards,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+}
+
+@media (max-width: 450px) {
+    nav {
+        align-items: flex-start;
+        padding: 18px 0;
+        flex-direction: column;
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 7, 18, 0.82);
+    backdrop-filter: blur(6px);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.login-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    color: #f5f0e6;
+    background: #1d1b2e;
+    border: 1px solid rgba(198, 164, 104, 0.3);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: none;
+    color: #aaa5ba;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-brand {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.modal-brand .brand-symbol {
+    color: #c6a468;
+    font-size: 32px;
+}
+
+.modal-brand h2 {
+    margin: 12px 0 6px;
+    color: #e4c78f;
+}
+
+.modal-brand p,
+.modal-footer {
+    color: #aaa5ba;
+    font-size: 13px;
+}
+
+.modal-field {
+    margin-bottom: 18px;
+}
+
+.modal-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d5cdbd;
+    font-size: 13px;
+}
+
+.modal-field input {
+    width: 100%;
+    padding: 12px;
+    color: #f5f0e6;
+    background: #141321;
+    border: 1px solid #454158;
+    border-radius: 7px;
+}
+
+.modal-field input:focus {
+    outline: none;
+    border-color: #c6a468;
+}
+
+.modal-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: #aaa5ba;
+    font-size: 13px;
+}
+
+.modal-submit,
+.modal-google {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border-radius: 7px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-submit {
+    color: #211b12;
+    background: linear-gradient(135deg, #dfc18a, #b38b50);
+    border: none;
+    font-weight: bold;
+}
+
+.modal-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: #777287;
+    font-size: 12px;
+}
+
+.modal-divider::before,
+.modal-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #454158;
+}
+
+.modal-google {
+    color: #e5e0d5;
+    background: #29273a;
+    border: 1px solid #454158;
+}
+
+.modal-footer {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.modal-footer a {
+    color: #dfc18a;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .login-modal {
+        padding: 30px 24px;
+    }
+}
+
+.modal-error {
+    margin-bottom: 18px;
+    padding: 12px;
+    color: #f08b8b;
+    background: rgba(160, 50, 50, 0.12);
+    border: 1px solid rgba(240, 139, 139, 0.25);
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* ========================================
+   QUESTBOARD - REGISTRATION PAGES
+======================================== */
+
+/* Registration page layout */
+.register-page {
+    padding: 40px 20px;
+    background:
+        radial-gradient(ellipse at top, #252344 0%, #151522 55%, #101018 100%);
+    color: #eeeaf5;
+    --auth-label: #d8d1e4;
+    --auth-input-text: #f4f0fa;
+    --auth-input-bg: #171622;
+    --auth-input-border: #514a65;
+    --auth-input-focus: #c3a36a;
+}
+
+/* Registration card */
+.register-page .register-card {
+    padding: 40px;
+    background: rgba(30, 29, 46, 0.96);
+    border: 1px solid #48405e;
+    border-radius: 14px;
+}
+
+/* Brand */
+.register-page .guild-mark {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.register-page .guild-mark .symbol {
+    font-size: 36px;
+    color: var(--gold);
+}
+
+.register-page .guild-mark h1 {
+    margin: 10px 0 5px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: normal;
+    letter-spacing: 2px;
+    color: #e5d2a5;
+}
+
+.register-page .guild-mark p {
+    margin: 0;
+    color: #aaa4bb;
+    font-size: 13px;
+}
+
+/* Google button */
+.register-page .google-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #625b70;
+    border-radius: 7px;
+    background: #292738;
+    color: #f2eff7;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.register-page .google-button:hover {
+    background: #39364b;
+}
+
+.register-page .google-icon {
+    width: 19px;
+    height: 19px;
+}
+
+/* Form separator */
+.register-page .separator {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 25px 0;
+    color: #928ba3;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.register-page .separator::before,
+.register-page .separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #48405e;
+}
+
+
+.register-page input::placeholder {
+    color: #777185;
+}
+
+/* Validation messages */
+.register-page .error {
+    margin-top: 6px;
+    color: #f19a9a;
+    font-size: 12px;
+}
+
+.register-page .alert {
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.register-page .alert-error {
+    background: #472a35;
+    color: #ffb8c1;
+    border: 1px solid #75404d;
+}
+
+.register-page .alert-success {
+    background: #243d35;
+    color: #a8e6c5;
+    border: 1px solid #38634e;
+}
+
+/* Submit button */
+.register-page .submit-button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #b99a61, #d3b77e);
+    color: #211c19;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.register-page .submit-button:hover {
+    filter: brightness(1.12);
+}
+
+/* Footer */
+.register-page .footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #aaa4bb;
+    font-size: 13px;
+}
+
+.register-page .footer a {
+    color: #d5b77a;
+    text-decoration: none;
+}
+
+.register-page .footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .register-page .register-card {
+        padding: 28px 22px;
+    }
+}
+
+/* ========================================
+   QUESTBOARD - LOGIN PAGE
+======================================== */
+
+.login-page {
+    padding: 24px;
+    color: #f5f0e6;
+    background:
+        radial-gradient(circle at top, #302b50 0%, #171528 55%, #10101b 100%);
+    --auth-label: #d5cdbd;
+    --auth-input-text: #f5f0e6;
+    --auth-input-bg: #141321;
+    --auth-input-border: #454158;
+    --auth-input-focus: #c6a468;    
+}
+
+.login-page .login-card {
+    padding: 42px;
+    background: rgba(29, 27, 46, 0.96);
+    border: 1px solid rgba(198, 164, 104, 0.25);
+    border-radius: 16px;
+}
+
+/* Brand */
+.login-page .brand {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-page .brand-symbol {
+    font-size: 36px;
+    color: #c6a468;
+}
+
+.login-page .brand h1 {
+    margin: 12px 0 6px;
+    color: #e4c78f;
+    font-size: 26px;
+    letter-spacing: 4px;
+}
+
+.login-page .brand p {
+    margin: 0;
+    color: #aaa5ba;
+    font-size: 13px;
+}
+
+.login-page input:focus {
+    border-color: #c6a468;
+}
+
+/* Remember me */
+.login-page .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    color: #aaa5ba;
+    font-size: 13px;
+}
+
+.login-page .remember input {
+    width: auto;
+}
+
+/* Buttons */
+.login-page .button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.login-page .button-primary {
+    color: #211b12;
+    background: linear-gradient(135deg, #dfc18a, #b38b50);
+}
+
+.login-page .button-primary:hover {
+    filter: brightness(1.08);
+}
+
+.login-page .button-google {
+    margin-top: 14px;
+    color: #e5e0d5;
+    background: #29273a;
+    border: 1px solid #454158;
+}
+
+/* Divider */
+.login-page .divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 24px 0;
+    color: #777287;
+    font-size: 12px;
+}
+
+.login-page .divider::before,
+.login-page .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #454158;
+}
+
+/* Validation messages */
+.login-page .error {
+    margin-top: 7px;
+    color: #f08b8b;
+    font-size: 12px;
+}
+
+.login-page .alert {
+    margin-bottom: 20px;
+    padding: 12px;
+    color: #f08b8b;
+    background: rgba(160, 50, 50, 0.12);
+    border: 1px solid rgba(240, 139, 139, 0.25);
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* Footer and back link */
+.login-page .footer {
+    margin-top: 28px;
+    color: #aaa5ba;
+    text-align: center;
+    font-size: 13px;
+}
+
+.login-page .footer a {
+    color: #dfc18a;
+    text-decoration: none;
+}
+
+.login-page .back-link {
+    display: block;
+    margin-top: 22px;
+    color: #aaa5ba;
+    text-align: center;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-page .login-card {
+        padding: 30px 24px;
+    }
+}
+
+/* ========================================
+   QUESTBOARD - SHARED AUTHENTICATION
+======================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Shared form fields */
+.auth-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--auth-label);
+    font-size: 13px;
+}
+
+.auth-form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--auth-input-text);
+    background: var(--auth-input-bg);
+    border: 1px solid var(--auth-input-border);
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.auth-form input:not([type="checkbox"]):focus {
+    border-color: var(--auth-input-focus);
+    box-shadow: 0 0 0 2px rgba(195, 163, 106, 0.15);
+}
+
+/* Shared form field spacing */
+.auth-form .field,
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
